@@ -17,7 +17,7 @@ export default {
     if (auth && !isAdmin) return json({ error: 'kata sandi salah' }, 401);
 
     if (req.method === 'GET') {
-      const data = (await env.SEWAZX_KV.get('state', 'json')) || {};
+      const data = (await env.SZX_STATE_KV.get('state', 'json')) || {};
       if (isAdmin) return json(data);
       // Pengunjung umum tidak menerima data booking/pelanggan dan servis
       const { updatedAt, fleet, siteSettings, promoTexts } = data;
@@ -25,7 +25,7 @@ export default {
     }
     if (req.method === 'PUT') {
       if (!isAdmin) return json({ error: 'tidak diizinkan' }, 401);
-      await env.SEWAZX_KV.put('state', JSON.stringify(await req.json()));
+      await env.SZX_STATE_KV.put('state', JSON.stringify(await req.json()));
       return json({ ok: true });
     }
     return json({ error: 'method' }, 405);
